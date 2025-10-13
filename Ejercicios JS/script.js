@@ -20,7 +20,7 @@ function ex1(){
 
 function ex2(){
     ex1();
-    console.log>("Ya lo había hecho así");
+    console.log("Ya lo había hecho así");
 };
 
 function ex3(){
@@ -104,7 +104,7 @@ function ex9(){
     if (num_1 >= num_2){
         container.innerHTML = "Hola, mi nombre es: " + nombre + " y el primer número es mayor o igual que el segundo";
     } else {
-        container.innerHTML = "Hola, mi primer apellido es: " + apellido + " y el primer númeor es menor que el segundo";
+        container.innerHTML = "Hola, mi primer apellido es: " + apellido + " y el primer número es menor que el segundo";
     }
 
 
@@ -184,12 +184,88 @@ function ex12(){
 }
 
 function ex13(){    //grupo A
-    let operacion = prompt("Elige una de las opciones: suma, resta. multiplicación, división, módulo").toLowerCase();
-    if (operacion != "suma" && operacion != "resta" && operacion != "multiplicacion" && operacion != "división" && operacion != "módulo"){
+
+    const nombre = "Javier";
+    let num1;
+    let num2;
+    let opt_valid = true;
+    let resultado;
+    let opt_modulo = false;
+    let result2;
+
+    let operacion = prompt("Elige una de las opciones seleccionando el correspondiente número: 1.suma, 2.resta, 3.multiplicación, 4.división, 5.módulo");
+
+    if (operacion != "1" && operacion  !="2" && operacion  !="3" && operacion  !="4" && operacion  !="5"){
         container.innerHTML = "Opción inválida"
+        opt_valid = false;
     } else {
-        let num_1 = parseFloat(prompt("Introduce el primer número"));
+        console.log("Valid option")
+        num1 = parseFloat(prompt("Introduce el primer número"));
+        num2 = parseFloat(prompt("Introduce el segundo número"));
     }
+    if (opt_valid){
+        if (operacion == "1"){
+            resultado = num1 + num2;
+        } else if(operacion=="2"){
+            resultado = num1 - num2;
+        } else if (operacion == "3"){
+            resultado = num1 * num2;
+        } else if (operacion == "4"){
+            resultado = num1 / num2;
+        } else if (operacion == "5"){
+            resultado = num1 % num2;
+            opt_modulo = true
+        }
+
+        if (!opt_modulo){
+            result2 = Math.pow(resultado, 5)
+
+            if (result2 >= 150){
+                container.innerHTML = "<br>Tus números son: " + num1 + ", " + num2 + "<br>Soy " + nombre + " y tu resultado es: " + resultado + "<br>Valor mayor o igual a 150"
+            } else {
+                container.innerHTML = "<br>Tus números son: " + num1 + ", " + num2 + "<br>Soy " + nombre + " y tu resultado es: " + resultado + "<br>Valor menor a 150"
+
+            }
+
+        } else {
+            container.innerHTML = "Soy " + nombre + " y tu resultado es: " + resultado
+        }
+
+    }
+
+}
+
+function ex14(){
+    let num = -1;
+    let lista = "";
+
+    while (num < 50){
+        num += 1
+        if (num < 50){
+            lista += num.toString() + ", ";
+        } else {
+            lista += num.toString() + "."
+        }
+    }
+
+    container.innerHTML = lista
+}
+
+function ex15(){
+    let num = 49 ;
+    let lista = "";
+
+    while (num < 100){
+        num += 1
+        if (num < 100){
+            lista += num.toString() + ", ";
+        } else {
+            lista += num.toString() + "."
+        }
+    }
+
+    container.innerHTML = lista
+
 }
 //Math ops
 
